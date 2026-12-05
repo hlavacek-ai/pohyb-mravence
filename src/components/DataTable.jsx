@@ -10,7 +10,7 @@ const DataTable = ({ data, setData, currentMeasureTime }) => {
         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'center' }}>
           <tbody>
             <tr>
-              <th style={cellStyle(true, false)}>Čas [s]</th>
+              <th style={rowHeaderStyle}>Čas [s]</th>
               {data.map((col, idx) => (
                 <td key={`time-${idx}`} style={cellStyle(true, currentMeasureTime === col.time)}>
                   {col.time}
@@ -18,12 +18,28 @@ const DataTable = ({ data, setData, currentMeasureTime }) => {
               ))}
             </tr>
             <tr>
-              <th style={cellStyle(true, false)}>Dráha [mm]</th>
+              <th style={rowHeaderStyle}>Dráha [mm]</th>
               {data.map((col, idx) => (
                 <td key={`dist-${idx}`} style={cellStyle(false, currentMeasureTime === col.time)}>
-                  {col.distance !== '' ? Number(col.distance).toFixed(1) : '-'}
+                  {hasDistance(col.distance) ? Number(col.distance).toFixed(1) : '-'}
                 </td>
               ))}
+            </tr>
+            <tr>
+              <th style={rowHeaderStyle}>Přírůstek dráhy [mm]</th>
+              {data.map((col, idx) => {
+                const prev = idx > 0 ? data[idx - 1] : null;
+                const increment =
+                  idx > 0 && hasDistance(col.distance) && hasDistance(prev?.distance)
+                    ? (Number(col.distance) - Number(prev.distance)).toFixed(1)
+                    : '-';
+
+                return (
+                  <td key={`inc-${idx}`} style={cellStyle(false, currentMeasureTime === col.time)}>
+                    {increment}
+                  </td>
+                );
+              })}
             </tr>
           </tbody>
         </table>
@@ -31,6 +47,8 @@ const DataTable = ({ data, setData, currentMeasureTime }) => {
     </div>
   );
 };
+
+const hasDistance = (value) => value !== '' && value !== null && value !== undefined;
 
 const cellStyle = (isHeaderRow, isHighlighted) => ({
   border: '1px solid var(--color-border)',
@@ -42,5 +60,10 @@ const cellStyle = (isHeaderRow, isHighlighted) => ({
   color: isHeaderRow ? 'var(--color-text-primary)' : 'var(--color-text-secondary)',
   minWidth: '60px'
 });
+
+const rowHeaderStyle = {
+  ...cellStyle(true, false),
+  whiteSpace: 'nowrap'
+};
 
 export default DataTable;

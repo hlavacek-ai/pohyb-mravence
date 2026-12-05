@@ -1,10 +1,11 @@
 .app-container {
   display: flex;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100dvh;
   padding: 16px;
   gap: 16px;
   background-color: var(--color-bg-main);
+  overflow: hidden;
 }
 
 .sidebar {
@@ -16,6 +17,18 @@
   background-color: var(--color-bg-main);
   padding: 16px;
   border-right: 1px solid var(--color-border);
+  overflow-y: auto;
+}
+
+.sidebar-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.sidebar-help {
+  margin-top: auto;
 }
 
 .main-content {
@@ -23,6 +36,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -31,14 +46,16 @@
   gap: 24px;
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .tab-button {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--color-text-secondary);
-  padding: 8px 0;
+  padding: 8px 4px;
   position: relative;
+  min-height: 44px;
 }
 
 .tab-button.active {
@@ -71,6 +88,7 @@
 
 .simulation-area {
   flex: 1;
+  min-height: 0;
   background-color: var(--color-bg-card);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
@@ -81,8 +99,53 @@
   flex-direction: column;
 }
 
+.simulation-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.measure-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  background-color: #fdfbf7;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.measure-toolbar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.measure-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.simulation-canvas-scroll {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: #fdfbf7;
+}
+
 .table-area {
-  height: 200px;
+  height: 230px;
+  flex-shrink: 0;
   background-color: var(--color-bg-card);
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
@@ -102,23 +165,99 @@
   align-items: center;
 }
 
-/* Tablet & Mobile Optimization */
-@media (max-width: 900px) {
+/* Tablet Landscape & Smaller Desktop Widths */
+@media (max-width: 1180px) {
   .app-container {
-    flex-direction: column;
-    overflow-y: auto;
-    height: auto;
-    min-height: 100vh;
+    padding: 12px;
+    gap: 12px;
   }
   .sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--color-border);
+    width: 250px;
+    padding: 14px;
+  }
+}
+
+/* Short Landscape Viewports (e.g. tablets in landscape with browser bars) */
+@media (orientation: landscape) and (max-height: 740px) {
+  .app-container {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
   }
   .main-content {
     overflow: visible;
   }
+  .tab-content {
+    overflow: visible;
+  }
   .simulation-area {
-    min-height: 400px;
+    flex: none;
+    height: 430px;
+  }
+  .table-area {
+    height: auto;
+    min-height: 200px;
+  }
+}
+
+/* Tablet Portrait & Mobile */
+@media (max-width: 950px), (orientation: portrait) and (max-width: 1100px) {
+  .app-container {
+    flex-direction: column;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100dvh;
+    padding: 12px;
+    gap: 12px;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    overflow-y: visible;
+  }
+  .sidebar-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .sidebar-help {
+    margin-top: 0;
+  }
+  .main-content {
+    overflow: visible;
+    flex: none;
+  }
+  .tab-content {
+    flex: none;
+    overflow: visible;
+  }
+  .simulation-area {
+    flex: none;
+    height: 56dvh;
+    min-height: 380px;
+    max-height: 620px;
+  }
+  .table-area {
+    height: auto;
+    min-height: 190px;
+    overflow-y: visible;
+  }
+}
+
+/* Narrow Portrait / Small Phones */
+@media (max-width: 640px) {
+  .sidebar-panels {
+    grid-template-columns: 1fr;
+  }
+  .tabs-header {
+    gap: 16px;
+  }
+  .tab-button {
+    font-size: 0.95rem;
+  }
+  .simulation-area {
+    height: 52dvh;
+    min-height: 340px;
   }
 }

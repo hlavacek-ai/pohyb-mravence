@@ -114,19 +114,19 @@ const GraphTab = ({ data }) => {
   };
 
   return (
-    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'flex-end' }}>
-        <label style={{ display: 'flex', alignItems: 'center', cursor: 'pointer', fontWeight: '500' }}>
+    <div style={{ width: '100%', height: '100%', minHeight: '340px', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ marginBottom: '12px', display: 'flex', justifyContent: 'flex-end' }}>
+        <label style={{ display: 'flex', alignItems: 'center', minHeight: '44px', padding: '4px 8px', cursor: 'pointer', fontWeight: '500' }}>
           <input 
             type="checkbox" 
             checked={showSpeed} 
             onChange={(e) => setShowSpeed(e.target.checked)} 
-            style={{ marginRight: '8px', cursor: 'pointer' }}
+            style={{ marginRight: '10px', cursor: 'pointer', width: '18px', height: '18px' }}
           />
           Zobrazit graf rychlosti
         </label>
       </div>
-      <div style={{ flex: 1, minHeight: 0 }}>
+      <div style={{ flex: 1, minHeight: '280px' }}>
         <Line options={options} data={chartData} />
       </div>
     </div>

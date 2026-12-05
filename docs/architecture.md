@@ -11,7 +11,7 @@ Tento projekt je postaven na Vite + React + Vanilla CSS a slouží k výuce kine
     - `SimulationTab.jsx` - Kreslící plátno `<canvas>`, renderování milimetrového papíru a polohy mravence. 
       - Obsahuje také interaktivní odměřování.
     - `GraphTab.jsx` - Druhá záložka odemčená po odměření, používá `react-chartjs-2` k vykreslení dat.
-    - `DataTable.jsx` - Tabulka pro záznam nasbíraných dat.
+    - `DataTable.jsx` - Tabulka pro záznam nasbíraných dat (`Čas [s]`, `Dráha [mm]` a automaticky počítaný `Přírůstek dráhy [mm]`).
     - `Sidebar.jsx` - Postranní panel s nastavením a informacemi o stavu.
 - `src/styles/` - CSS soubory pro aplikaci.
 - `public/` - Statické assety (obrázky).
@@ -32,3 +32,8 @@ Tento projekt je postaven na Vite + React + Vanilla CSS a slouží k výuce kine
   - Při vykreslování se aplikuje transformace `ctx.rotate(angle + Math.PI / 2)`.
   - Během plynulé simulace se mravenec natáčí podle tečny své trajektorie.
   - Ve fázi odměřování (po 5s krocích) jsou šedý i modrý mravenec natočeni ve směru posunutí daného kroku ($\operatorname{atan2}(y_2 - y_1, x_2 - x_1)$).
+
+## Responzivita a podpora tabletů (*portrait* i *landscape*)
+- **Rozložení:** Použití `100dvh` a flexibilní kontejnery (`min-height: 0`) brání překrývání plátna tabulkou a umožňují plynulé scrollování stránky v *portrait* režimu i na nižších *landscape* obrazovkách tabletů.
+- **Scrollovatelné plátno (`SimulationTab.jsx`):** Plátno je v kontejneru `.simulation-canvas-scroll` (`overflow: auto`), zachovává si minimální rozměry `720 × 420 px` (případně rozměr vygenerované dráhy při otočení tabletu) a změny velikosti sleduje přes `ResizeObserver`.
+- **Dotykové měření:** Ovládací lišta měření (`.measure-toolbar`) je umístěna nad plátnem, aby nezakrývala mravence. Umožňuje přepínat mezi režimem `Pravítko` (`touch-action: none` pro tažení úsečky) a `Posun plátna` (`touch-action: pan-x pan-y` pro scrollování prstem). Popisek délky v mm se vykresluje nad prstem a drží se v mezích plátna.
